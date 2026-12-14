@@ -12,7 +12,7 @@ import {
   useSpring,
 } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Mail, Pause, Play,
+  ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Mail, Pause, Play, Shield,
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import PortfolioMusicPlayer from "@/components/PortfolioMusicPlayer";
