@@ -277,7 +277,7 @@ export async function GET(): Promise<Response> {
     const leading = 10;
     const links = resume.links.map((link) => ({
       ...link,
-      displayUrl: link.href.replace(/^https?:\\/\\//, "").replace(/\\/$/, ""),
+      displayUrl: link.href.replace(/^https?:\/\//, "").replace(/\/$/, ""),
     }));
 
     ensureSpace(leading);
