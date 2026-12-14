@@ -8,6 +8,7 @@ import "./music-player.css";
 import "./responsive-hardening.css";
 import "./galaxy-background.css";
 import "./readability.css";
+import "./homepage-presentation.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
