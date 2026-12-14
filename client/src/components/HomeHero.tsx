@@ -572,7 +572,7 @@ function FeaturedProjects() {
             const securityFocused = project.tags.some((tag) => /security|vpn|network/i.test(tag));
             const ProjectIcon = securityFocused ? Shield : Code2;
             return (
-              <article className="home-project-card" key={project.id ?? project.title}>
+              <article className="home-project-card" key={project.title}>
                 <div className={"home-project-art" + (securityFocused ? " is-security" : " is-development")}>
                   <span className="home-project-art-index">{String(index + 1).padStart(2, "0")} / FEATURED</span>
                   <span className="home-project-art-period">{project.period}</span>
@@ -587,11 +587,7 @@ function FeaturedProjects() {
                   </ul>
                   <div className="home-project-footer">
                     <span>PROJECT SUMMARY</span>
-                    {project.url?.startsWith("https://") ? (
-                      <a href={project.url} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
-                    ) : (
-                      <Link href="/projects">Project details <ArrowRight size={13} aria-hidden="true" /></Link>
-                    )}
+                    <Link href="/projects">Project details <ArrowRight size={13} aria-hidden="true" /></Link>
                   </div>
                 </div>
               </article>
