@@ -216,7 +216,7 @@ assert(cssSource.includes("font-size: 11.5px;") && cssSource.includes("height: 4
 // Verify the homepage terminal is explicit about being a safe demonstration.
 assert(heroSource.includes("INTERACTIVE CLI DEMO")
   && heroSource.includes("SIMULATED")
-  && heroSource.includes("Commands and output are illustrative and are never executed."),
+  && heroSource.includes("All commands and output are illustrative and are never executed."),
   "The homepage terminal must be clearly identified as illustrative, never as a real scan.");
 assert(heroSource.includes('href="#featured-projects"')
   && heroSource.includes("<FeaturedProjects />")
