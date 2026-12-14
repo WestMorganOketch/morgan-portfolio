@@ -221,3 +221,43 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
     backdrop-filter: none;
   }
 }
+
+
+/* Keep the light theme light; the galaxy must not turn it into a dark overlay. */
+html[data-theme="light"] .public-site > .home-galaxy-backdrop {
+  background:
+    radial-gradient(ellipse at 68% 44%, rgba(111, 151, 235, 0.16), transparent 58%),
+    radial-gradient(ellipse at 30% 22%, rgba(176, 126, 214, 0.10), transparent 48%),
+    #f7f6f0;
+}
+
+html[data-theme="light"] .public-site > .home-galaxy-backdrop.galaxy-loading,
+html[data-theme="light"] .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"],
+html[data-theme="light"] .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"] {
+  background:
+    radial-gradient(ellipse at 68% 44%, rgba(111, 151, 235, 0.2), transparent 58%),
+    radial-gradient(ellipse at 30% 22%, rgba(176, 126, 214, 0.12), transparent 48%),
+    #f7f6f0;
+}
+
+@media (max-width: 700px) {
+  .public-site > .home-galaxy-backdrop.galaxy-loading::before,
+  .public-site > .home-galaxy-backdrop.galaxy-loading::after,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
+    left: 56%;
+    top: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site > .home-galaxy-backdrop,
+  .public-site > .home-galaxy-backdrop * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
