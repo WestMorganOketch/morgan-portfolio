@@ -2,6 +2,7 @@ import {
   PDFDocument,
   PageSizes,
   StandardFonts,
+  PDFString,
   rgb,
   type PDFFont,
   type PDFPage,
@@ -271,6 +272,79 @@ export async function GET(): Promise<Response> {
     }
   }
 
+  function drawClickableContactLinks() {
+    const size = 7.4;
+    const leading = 10;
+    const links = resume.links.map((link) => ({
+      ...link,
+      displayUrl: link.href.replace(/^https?:\\/\\//, "").replace(/\\/$/, ""),
+    }));
+
+    ensureSpace(leading);
+    let x = PAGE_MARGIN;
+    let lineY = y - size;
+
+    links.forEach((link, index) => {
+      const separator = index > 0 ? "   •   " : "";
+      const separatorWidth = regular.widthOfTextAtSize(separator, size);
+      const label = link.label + ": ";
+      const labelWidth = regular.widthOfTextAtSize(label, size);
+      const linkWidth = regular.widthOfTextAtSize(link.displayUrl, size);
+      const requiredWidth = separatorWidth + labelWidth + linkWidth;
+
+      if (x + requiredWidth > right && x > PAGE_MARGIN) {
+        y -= leading;
+        ensureSpace(leading);
+        x = PAGE_MARGIN;
+        lineY = y - size;
+      }
+
+      if (x > PAGE_MARGIN) {
+        page.drawText(separator, {
+          x,
+          y: lineY,
+          size,
+          font: regular,
+          color: palette.softMuted,
+        });
+        x += separatorWidth;
+      }
+
+      page.drawText(label, {
+        x,
+        y: lineY,
+        size,
+        font: regular,
+        color: palette.muted,
+      });
+      x += labelWidth;
+
+      page.drawText(link.displayUrl, {
+        x,
+        y: lineY,
+        size,
+        font: regular,
+        color: palette.link,
+      });
+
+      const annotation = document.context.register(document.context.obj({
+        Type: "Annot",
+        Subtype: "Link",
+        Rect: [x, lineY - 2, x + linkWidth, lineY + size + 2],
+        Border: [0, 0, 0],
+        A: {
+          Type: "Action",
+          S: "URI",
+          URI: PDFString.of(link.href),
+        },
+      }));
+      page.node.addAnnot(annotation);
+      x += linkWidth;
+    });
+
+    y -= leading;
+  }
+
   addPage(true);
 
   // Match the web résumé's editorial header, forest-green accent, and MW monogram.
@@ -300,13 +374,7 @@ export async function GET(): Promise<Response> {
   y -= 32;
   drawParagraph(resume.headline.toUpperCase(), bold, 8.1, 10.5, palette.forestDeep, 0, 1);
   drawParagraph(resume.location + "  •  " + resume.email, regular, 8.2, 11, palette.muted);
-  drawParagraph(
-    resume.links.map((link) => link.label + ": " + link.href.replace("https://", "")).join("   •   "),
-    regular,
-    7.4,
-    10,
-    palette.link,
-  );
+  drawClickableContactLinks();
 
   page.drawRectangle({
     x: right - 58,
