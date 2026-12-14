@@ -13,6 +13,8 @@ const heroPath = path.join(clientDirectory, "src/components/HomeHero.tsx");
 const profilePath = path.join(clientDirectory, "src/data/profile.ts");
 const cssPath = path.join(clientDirectory, "src/app/globals.css");
 const marqueePath = path.join(clientDirectory, "src/components/ServicesSkillsMarquee.tsx");
+const presentationCssPath = path.join(clientDirectory, "src/app/homepage-presentation.css");
+const layoutPath = path.join(clientDirectory, "src/app/layout.tsx");
 const errors = [];
 
 function fail(message) {
@@ -39,6 +41,8 @@ const heroSource = read(heroPath);
 const profileSource = read(profilePath);
 const cssSource = read(cssPath);
 const marqueeSource = read(marqueePath);
+const presentationCssSource = read(presentationCssPath);
+const layoutSource = read(layoutPath);
 
 const sectionStart = terminalSource.indexOf("export const TERMINAL_SERVICES = [");
 const sectionEnd = terminalSource.indexOf("] as const satisfies readonly TerminalService[]", sectionStart);
@@ -209,7 +213,25 @@ assert(cssSource.includes(".visual-perspective { position: relative; width: min(
 assert(cssSource.includes("font-size: 11.5px;") && cssSource.includes("height: 430px;"),
   "Terminal text sizing and fixed stage height must remain defined.");
 
-// Verify the homepage services/skills ticker as a first-class production feature.
+// Verify the homepage terminal is explicit about being a safe demonstration.
+assert(heroSource.includes("INTERACTIVE CLI DEMO")
+  && heroSource.includes("SIMULATED")
+  && heroSource.includes("Commands and output are illustrative and are never executed."),
+  "The homepage terminal must be clearly identified as illustrative, never as a real scan.");
+assert(heroSource.includes('href="#featured-projects"')
+  && heroSource.includes("<FeaturedProjects />")
+  && heroSource.includes('id="featured-projects"'),
+  "The primary homepage action must lead to the profile-backed featured projects section.");
+assert(heroSource.includes("profile.projects.slice(0, 3)")
+  && heroSource.includes("profile.projects.length")
+  && heroSource.includes('profile.certifications.filter((item) => item.status === "COMPLETED").length'),
+  "Featured work and the project/training counts must stay grounded in profile data.");
+assert(heroSource.includes("home-project-card")
+  && heroSource.includes("project.tags.slice(0, 5)")
+  && heroSource.includes('href="/projects"'),
+  "Featured project cards must show source-backed descriptions, tags, and a path to all projects.");
+
+// Verify the homepage services/skills ticker and its explicit motion control.
 assert(heroSource.includes('import ServicesSkillsMarquee from "@/components/ServicesSkillsMarquee";')
   && heroSource.includes("<ServicesSkillsMarquee />"),
   "The homepage must render the services and skills marquee.");
@@ -219,18 +241,29 @@ assert(marqueeSource.includes("profile.services.map")
 assert(marqueeSource.includes("all.findIndex")
   && marqueeSource.includes('aria-hidden={duplicate || undefined}'),
   "The marquee must de-duplicate labels and hide its repeated visual copy from assistive technology.");
+assert(marqueeSource.includes("capability-marquee-motion-control")
+  && marqueeSource.includes('aria-controls="capability-marquee-track"')
+  && marqueeSource.includes('aria-pressed={motionPaused}')
+  && marqueeSource.includes('window.matchMedia("(prefers-reduced-motion: reduce)")')
+  && marqueeSource.includes('id="skills"'),
+  "The marquee must expose pause/resume, reduced-motion support, and a working skills anchor.");
 assert(cssSource.includes("animation: capability-marquee-left 84s linear infinite")
-  && cssSource.includes("animation-play-state: running;")
   && cssSource.includes("@keyframes capability-marquee-left")
   && cssSource.includes("from { transform: translateX(0); }")
   && cssSource.includes("to { transform: translateX(-50%); }"),
-  "The marquee must run a seamless, slow, continuous right-to-left loop.");
-assert(cssSource.includes("@media (prefers-reduced-motion: reduce)")
-  && cssSource.includes("animation-duration: 110s;")
-  && cssSource.includes("animation-iteration-count: infinite;")
-  && cssSource.includes("animation-play-state: running;")
-  && cssSource.includes(".capability-marquee-window { overflow: hidden; }"),
-  "The marquee must keep automatic continuous motion, at a gentler speed for reduced-motion users.");
+  "The marquee must preserve its seamless, slow, continuous right-to-left loop.");
+assert(presentationCssSource.includes(".capability-marquee-track.is-paused")
+  && presentationCssSource.includes("animation-play-state: paused !important;")
+  && presentationCssSource.includes("@media (prefers-reduced-motion: reduce)")
+  && presentationCssSource.includes("animation: none !important;")
+  && presentationCssSource.includes(".capability-marquee-group.is-duplicate")
+  && presentationCssSource.includes("display: none;"),
+  "Reduced-motion mode must show one readable static capability list, not a clipped moving ticker.");
+assert(presentationCssSource.includes(".home-projects-grid")
+  && presentationCssSource.includes("grid-template-columns: repeat(auto-fit")
+  && presentationCssSource.includes("@media (max-width: 460px)")
+  && layoutSource.includes('import "./homepage-presentation.css";'),
+  "Featured projects must have responsive presentation styles loaded by the app layout.");
 
 const buildMarker = path.join(clientDirectory, ".next", "BUILD_ID");
 assert(fs.existsSync(buildMarker), "Run the production build before verify:terminal; client/.next/BUILD_ID is missing.");
@@ -255,7 +288,7 @@ if (errors.length) {
 } else {
   console.log("Terminal verification passed.");
   console.log("Services checked: " + services.length + " (" + services.filter((service) => service.area === "pentesting").length + " pentesting, " + services.filter((service) => service.area === "web").length + " web).");
-  console.log("Homepage marquee checked: published services + skill groups, de-duplication, loop direction, and reduced-motion fallback.");
+  console.log("Homepage checks: safe terminal demo label, profile-backed featured work, working marquee controls, responsive project cards, and static reduced-motion mode.");
   console.log("Safety constraints: command/output lengths, target allowlist, banned strings and HTTPS proofs.");
   console.log("Structure checks: timing, chapter loop, static transcript, 14-row cap, shared service source, cleanup and controls.");
   console.log("Production build marker: present.");
