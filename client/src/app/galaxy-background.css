@@ -347,3 +347,63 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readab
     transition: none;
   }
 }
+
+
+/* Accessibility override: make translucent treatments more solid on request. */
+@media (prefers-contrast: more) {
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
+    opacity: 0.28;
+    filter: saturate(0.32) brightness(0.78) contrast(0.84);
+  }
+
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-meteors {
+    opacity: 0.3;
+  }
+
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(247, 246, 240, 0.94) 0%,
+        rgba(247, 246, 240, 0.91) 48%,
+        rgba(247, 246, 240, 0.86) 100%
+      );
+  }
+
+  html[data-theme="light"] .public-site > .site-nav {
+    background-color: #fffef9;
+    backdrop-filter: none;
+  }
+
+  html[data-theme="light"] .public-site > main .content-card,
+  html[data-theme="light"] .public-site > main .skill-group-card,
+  html[data-theme="light"] .public-site > main .experience-card,
+  html[data-theme="light"] .public-site > main .cert-card,
+  html[data-theme="light"] .public-site > main .project-card,
+  html[data-theme="light"] .public-site > main .achievement-card,
+  html[data-theme="light"] .public-site > main .service-card,
+  html[data-theme="light"] .public-site > main .education-feature,
+  html[data-theme="light"] .public-site > main .home-feature-grid article {
+    background-color: #fffef9;
+    backdrop-filter: none;
+    border-color: rgba(32, 54, 37, 0.22);
+  }
+}
+
+/* Reduced-transparency mode removes the glass effect rather than hiding content. */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="light"] .public-site > .site-nav,
+  html[data-theme="light"] .public-site > .site-footer,
+  html[data-theme="light"] .public-site > main .content-card,
+  html[data-theme="light"] .public-site > main .skill-group-card,
+  html[data-theme="light"] .public-site > main .experience-card,
+  html[data-theme="light"] .public-site > main .cert-card,
+  html[data-theme="light"] .public-site > main .project-card,
+  html[data-theme="light"] .public-site > main .achievement-card,
+  html[data-theme="light"] .public-site > main .service-card,
+  html[data-theme="light"] .public-site > main .education-feature,
+  html[data-theme="light"] .public-site > main .home-feature-grid article {
+    background-color: #fffef9;
+    backdrop-filter: none;
+  }
+}
