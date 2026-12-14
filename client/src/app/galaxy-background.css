@@ -1,4 +1,4 @@
-/* Public portfolio galaxy: fixed to the viewport, behind interactive content. */
+/* Galaxy background layer: one predictable stacking context, behind all content. */
 .public-site {
   position: relative;
   isolation: isolate;
@@ -9,19 +9,72 @@
   position: fixed;
   z-index: 0;
   inset: 0;
-  width: 100vw;
+  display: block;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  opacity: 0.86;
   pointer-events: none;
-  contain: layout paint;
+  opacity: 0.92;
+  background:
+    radial-gradient(ellipse at 72% 43%, rgba(62, 124, 201, 0.13), transparent 58%),
+    radial-gradient(ellipse at 28% 22%, rgba(130, 84, 190, 0.08), transparent 48%),
+    #03040a;
 }
 
-.public-site > .home-galaxy-backdrop .home-galaxy-canvas {
+.public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas,
+.public-site > .home-galaxy-backdrop .home-galaxy-meteors {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+
+.public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
+  z-index: 0;
+  opacity: 1;
+}
+
+.public-site > .home-galaxy-backdrop .home-galaxy-meteors {
+  z-index: 1;
+}
+
+/* A stable CSS-only fallback is visible while Three.js loads or if WebGL fails. */
+.public-site > .home-galaxy-backdrop.galaxy-loading,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"],
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"] {
+  background:
+    radial-gradient(ellipse at 72% 43%, rgba(62, 164, 151, 0.17), transparent 56%),
+    radial-gradient(ellipse at 28% 22%, rgba(88, 117, 178, 0.11), transparent 46%),
+    #03040a;
+}
+
+.public-site > .home-galaxy-backdrop.galaxy-loading::before,
+.public-site > .home-galaxy-backdrop.galaxy-loading::after,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
+  position: absolute;
+  top: 46%;
+  left: 72%;
+  width: min(64vw, 780px);
+  aspect-ratio: 1.62;
+  border: 1px solid rgba(130, 175, 235, 0.16);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-19deg) rotateX(58deg);
+}
+
+.public-site > .home-galaxy-backdrop.galaxy-loading::after,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
+.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
+  width: min(43vw, 520px);
+  border-color: rgba(86, 221, 185, 0.2);
+  transform: translate(-50%, -50%) rotate(16deg) rotateX(62deg);
 }
 
 .public-site > main {
@@ -30,19 +83,20 @@
   background: transparent;
 }
 
-.public-site > .site-footer {
-  position: relative;
-  z-index: 1;
-  background-color: color-mix(in srgb, var(--surface-raised) 30%, transparent);
+.public-site > .site-nav {
+  z-index: 50;
+  background-color: color-mix(in srgb, var(--surface-raised) 82%, transparent);
   backdrop-filter: blur(14px) saturate(125%);
 }
 
-.public-site > .site-nav {
-  z-index: 50;
-  background-color: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+.public-site > .site-footer {
+  position: relative;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--surface-raised) 34%, transparent);
+  backdrop-filter: blur(14px) saturate(125%);
 }
 
-/* Only intentional foreground cards are glass-like; don't restyle every article. */
+/* Glass is reserved for deliberate foreground cards, not every article. */
 .public-site > main .content-card,
 .public-site > main .skill-group-card,
 .public-site > main .experience-card,
@@ -60,58 +114,68 @@
 .public-site > main .career-stat-grid > article,
 .public-site > main .career-application,
 .public-site > main .career-job-card {
-  background-color: color-mix(in srgb, var(--surface-raised) 80%, transparent);
+  background-color: color-mix(in srgb, var(--surface-raised) 82%, transparent);
   backdrop-filter: blur(8px) saturate(118%);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
-/* Preserve alert/status contrast while still letting some starlight through. */
 .public-site > main .triage-alert,
 .public-site > main .triage-review {
-  background-color: color-mix(in srgb, var(--surface-raised) 91%, transparent);
+  background-color: color-mix(in srgb, var(--surface-raised) 93%, transparent);
 }
 
 .public-site > main .home-journey-band {
-  background-color: color-mix(in srgb, var(--surface-raised) 38%, transparent);
+  background-color: color-mix(in srgb, var(--surface-raised) 42%, transparent);
 }
 
 .public-site > main .snapshot-section {
-  background-color: color-mix(in srgb, var(--surface-raised) 40%, transparent);
+  background-color: color-mix(in srgb, var(--surface-raised) 44%, transparent);
 }
 
 .public-site > main .capability-marquee {
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--accent) 9%, transparent),
-    color-mix(in srgb, var(--surface-raised) 32%, transparent) 50%,
+    color-mix(in srgb, var(--surface-raised) 36%, transparent) 50%,
     color-mix(in srgb, var(--skills-accent) 9%, transparent)
   );
 }
 
-/* Keep the on-screen résumé readable while the actual résumé sheet stays white. */
+/* Keep the on-screen résumé readable; the PDF sheet has its own print styling. */
 @media screen {
   .public-site > main .resume-page {
-    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 82%, transparent);
     backdrop-filter: blur(8px);
   }
 }
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop {
-  opacity: 0.6;
+  opacity: 0.56;
 }
 
 html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 @media (max-width: 700px) {
   .public-site > .home-galaxy-backdrop {
-    opacity: 0.74;
+    opacity: 0.78;
   }
 
   html[data-theme="light"] .public-site > .home-galaxy-backdrop {
-    opacity: 0.5;
+    opacity: 0.46;
+  }
+
+  .public-site > .home-galaxy-backdrop.galaxy-loading::before,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before {
+    width: 105vw;
+  }
+
+  .public-site > .home-galaxy-backdrop.galaxy-loading::after,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
+    width: 76vw;
   }
 
   .public-site > main .content-card,
@@ -158,303 +222,42 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .public-site > .home-galaxy-backdrop .home-galaxy-ring-middle,
-  .public-site > .home-galaxy-backdrop .home-galaxy-ring-inner {
-    animation: none !important;
-  }
-}
 
-/* The spiral is the primary scene, centered across the full public viewport. */
-.public-site > .home-galaxy-backdrop {
-  opacity: 0.97;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-canvas {
-  opacity: 1;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-halo {
-  left: 50%;
-  top: 50%;
-  width: min(74vw, 980px);
-  background: radial-gradient(
-    circle,
-    rgba(151, 169, 255, 0.16) 0%,
-    rgba(93, 170, 255, 0.12) 22%,
-    rgba(151, 111, 255, 0.075) 43%,
-    rgba(87, 130, 220, 0.025) 61%,
-    transparent 72%
-  );
-  filter: blur(12px);
-}
-
-@media (max-width: 700px) {
-  .public-site > .home-galaxy-backdrop .home-galaxy-halo {
-    width: min(112vw, 620px);
-  }
-}
-
-/* Authentic Hubble Pinwheel Galaxy photo; only its camera transform animates. */
-.public-site > .home-galaxy-backdrop {
-  overflow: hidden;
-  isolation: isolate;
+/* Keep the light theme light; the galaxy must not turn it into a dark overlay. */
+html[data-theme="light"] .public-site > .home-galaxy-backdrop {
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(8, 11, 28, 0.12), rgba(3, 4, 10, 0.4) 75%),
-    #03040a;
+    radial-gradient(ellipse at 68% 44%, rgba(111, 151, 235, 0.16), transparent 58%),
+    radial-gradient(ellipse at 30% 22%, rgba(176, 126, 214, 0.10), transparent 48%),
+    #f7f6f0;
 }
 
-.public-site > .home-galaxy-backdrop .home-galaxy-photo {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: 50%;
-  width: min(82vw, 1080px);
-  height: min(82vw, 1080px);
-  min-width: 560px;
-  min-height: 560px;
-  border-radius: 50%;
-  transform-origin: center;
-  will-change: transform;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse at center, rgba(3, 4, 10, 0) 38%, rgba(3, 4, 10, 0.06) 52%, #03040a 72%),
-    url("https://apod.nasa.gov/apod/image/2505/M101_hst6000.jpg");
-  background-size: 100% 100%, contain;
-  background-position: center, center;
-  background-repeat: no-repeat;
-  filter: saturate(1.08) contrast(1.04);
-  mix-blend-mode: screen;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-meteors {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-@media (max-width: 700px) {
-  .public-site > .home-galaxy-backdrop .home-galaxy-photo {
-    width: 112vw;
-    height: 112vw;
-    min-width: 0;
-    min-height: 0;
-  }
-}
-
-/* Ensure the actual NASA photograph is visibly rendered, not just requested. */
-.public-site > .home-galaxy-backdrop .home-galaxy-photo {
-  width: min(92vw, 1200px);
-  height: min(92vw, 1200px);
-  min-width: 0;
-  min-height: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(3, 4, 10, 0) 42%,
-    rgba(3, 4, 10, 0.025) 59%,
-    rgba(3, 4, 10, 0.2) 76%,
-    #03040a 100%
-  );
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  mix-blend-mode: normal;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-photo-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: contain;
-  object-position: center;
-  opacity: 1;
-  visibility: visible;
-  background: transparent;
-  user-select: none;
-  -webkit-user-drag: none;
-  filter: saturate(1.14) contrast(1.06);
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-@media (max-width: 700px) {
-  .public-site > .home-galaxy-backdrop .home-galaxy-photo {
-    width: 112vw;
-    height: 112vw;
-  }
-}
-
-
-
-/* Ensure the real telescope image stays visible in both portfolio themes. */
-.public-site > .home-galaxy-backdrop .home-galaxy-photo {
-  display: block;
-  opacity: 1;
-  visibility: visible;
-  overflow: visible;
-  background: transparent;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-photo-image[data-loaded="true"] {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Final stable galaxy layer: use the real Hubble photograph without masks,
-   blend modes, or paint containment that can make it disappear. */
-.public-site > .home-galaxy-backdrop {
-  position: fixed !important;
-  z-index: 0 !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  overflow: hidden !important;
-  contain: none !important;
-  isolation: isolate;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: none !important;
-  background: #02030a !important;
-  mix-blend-mode: normal !important;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-photo {
-  position: absolute !important;
-  z-index: 0 !important;
-  display: block !important;
-  top: 50% !important;
-  left: 50% !important;
-  width: min(110vw, 1480px) !important;
-  height: min(110vw, 1480px) !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform-origin: center center !important;
-  will-change: transform;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  background: transparent !important;
-  pointer-events: none !important;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-photo-image {
-  display: block !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  filter: saturate(1.12) contrast(1.05) !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  background: transparent !important;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-meteors {
-  position: absolute !important;
-  z-index: 2 !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: none !important;
-}
-
-.public-site > main {
-  position: relative;
-  z-index: 1;
-  background: transparent !important;
-}
-
-@media (max-width: 700px) {
-  .public-site > .home-galaxy-backdrop .home-galaxy-photo {
-    width: 135vw !important;
-    height: 135vw !important;
-  }
-}
-
-
-
-/* Procedural Three.js galaxy: transparent full-viewport canvas behind content. */
-.public-site > .home-galaxy-backdrop {
-  position: fixed !important;
-  z-index: 0 !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  overflow: hidden !important;
-  contain: none !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: none !important;
-  background: transparent !important;
-  mix-blend-mode: normal !important;
-}
-
-.public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: none !important;
-}
-
-
-/* Lightweight static fallback keeps the galaxy outlook present while the
-   Three.js bundle is deferred, and on devices where WebGL cannot initialize. */
-.public-site > .home-galaxy-backdrop.galaxy-loading,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"],
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"] {
+html[data-theme="light"] .public-site > .home-galaxy-backdrop.galaxy-loading,
+html[data-theme="light"] .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"],
+html[data-theme="light"] .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"] {
   background:
-    radial-gradient(ellipse at 72% 43%, rgba(62, 164, 151, .16) 0%, rgba(73, 95, 180, .12) 22%, rgba(80, 66, 145, .06) 43%, transparent 66%),
-    radial-gradient(ellipse at 24% 18%, rgba(88, 117, 178, .07), transparent 46%),
-    #02030a !important;
+    radial-gradient(ellipse at 68% 44%, rgba(111, 151, 235, 0.2), transparent 58%),
+    radial-gradient(ellipse at 30% 22%, rgba(176, 126, 214, 0.12), transparent 48%),
+    #f7f6f0;
 }
-.public-site > .home-galaxy-backdrop.galaxy-loading::before,
-.public-site > .home-galaxy-backdrop.galaxy-loading::after,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
-  position: absolute;
-  top: 43%;
-  left: 72%;
-  width: min(64vw, 780px);
-  aspect-ratio: 1.62;
-  border: 1px solid rgba(110, 169, 206, .13);
-  border-radius: 50%;
-  content: "";
-  transform: translate(-50%, -50%) rotate(-19deg) rotateX(58deg);
-}
-.public-site > .home-galaxy-backdrop.galaxy-loading::after,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
-.public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
-  width: min(43vw, 520px);
-  border-color: rgba(86, 221, 185, .17);
-  transform: translate(-50%, -50%) rotate(16deg) rotateX(62deg);
-}
+
 @media (max-width: 700px) {
   .public-site > .home-galaxy-backdrop.galaxy-loading::before,
-  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
-  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before { width: 105vw; }
   .public-site > .home-galaxy-backdrop.galaxy-loading::after,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::before,
   .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-unavailable"]::after,
-  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after { width: 76vw; }
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::before,
+  .public-site > .home-galaxy-backdrop[data-galaxy-status="webgl-lost"]::after {
+    left: 56%;
+    top: 58%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site > .home-galaxy-backdrop,
+  .public-site > .home-galaxy-backdrop * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

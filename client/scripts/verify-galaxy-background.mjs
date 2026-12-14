@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const css = readFileSync(join(root, "src/app/galaxy-background.css"), "utf8");
+const shell = readFileSync(join(root, "src/components/SiteShell.tsx"), "utf8");
+const galaxy = readFileSync(join(root, "src/components/GalaxyBackdrop.tsx"), "utf8");
+
+assert.match(css, /\.public-site\s*\{[^}]*isolation:\s*isolate/s);
+assert.match(css, /\.public-site\s*>\s*\.home-galaxy-backdrop\s*\{[^}]*position:\s*fixed/s);
+assert.match(css, /\.home-galaxy-webgl-canvas/);
+assert.match(css, /\.home-galaxy-meteors/);
+assert.match(css, /data-galaxy-status="webgl-unavailable"/);
+assert.match(css, /data-galaxy-status="webgl-lost"/);
+assert.match(css, /html\[data-theme="light"\].*home-galaxy-backdrop/s);
+assert.match(css, /@media\s*\(max-width:\s*700px\)/);
+assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+assert.doesNotMatch(css, /apod\.nasa\.gov|home-galaxy-photo-image/,
+  "The background should not depend on an external galaxy photograph.");
+assert.match(shell, /galaxyReady\s*\?\s*<GalaxyBackdrop\s*\/>/);
+assert.match(shell, /home-galaxy-backdrop galaxy-loading/);
+assert.match(galaxy, /webgl-unavailable/);
+assert.match(galaxy, /webgl-lost/);
+assert.match(galaxy, /prefers-reduced-motion:\s*reduce/);
+assert.match(galaxy, /requestAnimationFrame/);
+assert.match(galaxy, /renderer\.dispose\(\)/);
+
+console.log("PASS single fixed galaxy layer stays behind public content");
+console.log("PASS loading and WebGL failure fallbacks are present");
+console.log("PASS light-theme, mobile, and reduced-motion styles are present");
+console.log("PASS procedural galaxy does not depend on remote image hosting");

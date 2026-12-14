@@ -67,3 +67,6 @@ jobs:
       - name: Verify contact, résumé, and anthem functionality contracts
         working-directory: client
         run: node scripts/verify-portfolio-functionality.mjs
+      - name: Verify galaxy background visual contracts
+        working-directory: client
+        run: node scripts/verify-galaxy-background.mjs
