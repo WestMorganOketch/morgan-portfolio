@@ -151,6 +151,7 @@
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop {
   opacity: 1;
+  mix-blend-mode: normal;
 }
 
 html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
@@ -283,25 +284,34 @@ html[data-theme="light"] .public-site > .home-galaxy-backdrop {
 }
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
-  opacity: 0.52;
-  filter: saturate(0.54) brightness(0.88) contrast(0.9);
+  opacity: 0.48;
+  filter: saturate(0.42) brightness(0.9) contrast(0.9);
 }
 
+/* Shooting stars sit above the soft wash but remain inside the background stack. */
 html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-meteors {
-  opacity: 0.48;
-  filter: saturate(0.5) brightness(0.82);
+  z-index: 3;
+  opacity: 0.62;
+  filter: saturate(0.58) brightness(0.78) contrast(1.04);
+  mix-blend-mode: multiply;
 }
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
   opacity: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(247, 246, 240, 0.95) 0%,
-    rgba(247, 246, 240, 0.91) 24%,
-    rgba(247, 246, 240, 0.84) 48%,
-    rgba(247, 246, 240, 0.77) 72%,
-    rgba(247, 246, 240, 0.81) 100%
-  );
+  background:
+    radial-gradient(
+      ellipse at 73% 38%,
+      rgba(210, 221, 250, 0.34) 0%,
+      rgba(228, 224, 246, 0.18) 28%,
+      rgba(247, 246, 240, 0) 60%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(247, 246, 240, 0.96) 0%,
+      rgba(247, 246, 240, 0.94) 32%,
+      rgba(247, 246, 240, 0.91) 68%,
+      rgba(247, 246, 240, 0.93) 100%
+    );
 }
 
 html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
@@ -318,13 +328,20 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readab
   }
 
   html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
-    background: linear-gradient(
-      180deg,
-      rgba(247, 246, 240, 0.93) 0%,
-      rgba(247, 246, 240, 0.87) 36%,
-      rgba(247, 246, 240, 0.86) 66%,
-      rgba(247, 246, 240, 0.93) 100%
-    );
+    background:
+      radial-gradient(
+        ellipse at 58% 34%,
+        rgba(210, 221, 250, 0.28) 0%,
+        rgba(228, 224, 246, 0.13) 30%,
+        rgba(247, 246, 240, 0) 59%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(247, 246, 240, 0.96) 0%,
+        rgba(247, 246, 240, 0.93) 38%,
+        rgba(247, 246, 240, 0.92) 68%,
+        rgba(247, 246, 240, 0.96) 100%
+      );
   }
 }
 
