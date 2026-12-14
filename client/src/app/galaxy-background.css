@@ -294,20 +294,14 @@ html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-meteo
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
   opacity: 1;
-  background:
-    radial-gradient(
-      ellipse at 72% 42%,
-      rgba(225, 232, 250, 0.22) 0%,
-      rgba(247, 246, 240, 0.95) 42%,
-      rgba(247, 246, 240, 0.92) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(247, 246, 240, 0.96) 0%,
-      rgba(247, 246, 240, 0.94) 26%,
-      rgba(247, 246, 240, 0.92) 58%,
-      rgba(247, 246, 240, 0.9) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(247, 246, 240, 0.95) 0%,
+    rgba(247, 246, 240, 0.91) 24%,
+    rgba(247, 246, 240, 0.84) 48%,
+    rgba(247, 246, 240, 0.77) 72%,
+    rgba(247, 246, 240, 0.81) 100%
+  );
 }
 
 html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
@@ -324,19 +318,13 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readab
   }
 
   html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
-    background:
-      radial-gradient(
-        ellipse at 58% 36%,
-        rgba(225, 232, 250, 0.18) 0%,
-        rgba(247, 246, 240, 0.95) 44%,
-        rgba(247, 246, 240, 0.93) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(247, 246, 240, 0.96) 0%,
-        rgba(247, 246, 240, 0.92) 48%,
-        rgba(247, 246, 240, 0.96) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      rgba(247, 246, 240, 0.93) 0%,
+      rgba(247, 246, 240, 0.87) 36%,
+      rgba(247, 246, 240, 0.86) 66%,
+      rgba(247, 246, 240, 0.93) 100%
+    );
   }
 }
 
