@@ -139,8 +139,8 @@ async function fetchPageAndPdf() {
   assert.equal(pdfMetadata.info.Subject, "Résumé");
   assert.equal(pdfMetadata.info.Language, "en");
 
-  const portfolioLink = pdfDocument.getPage(1);
-  const linkAnnotations = await portfolioLink.getAnnotations();
+  const portfolioPage = await pdfDocument.getPage(1);
+  const linkAnnotations = await portfolioPage.getAnnotations();
   assert.ok(linkAnnotations.some((annotation) =>
     annotation.url === "https://morgan-portfolio-delta.vercel.app"
   ), "Generated PDF must contain a clickable annotation for the live portfolio URL.");
