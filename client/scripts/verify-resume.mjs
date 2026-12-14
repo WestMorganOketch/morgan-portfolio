@@ -170,7 +170,20 @@ async function fetchPageAndPdf() {
   let priorHeading;
   for (const skill of resume.skills) {
     if (skill.heading !== priorHeading) orderedText.push(skill.heading);
-    orderedText.push(`${skill.label}: ${skill.items}`);
+
+    if (skill.heading === "Core Competencies") {
+      // The PDF renders this one-line group as a concise comma-separated list.
+      if (skill.heading !== priorHeading) {
+        orderedText.push(
+          resume.skills
+            .filter((item) => item.heading === "Core Competencies")
+            .map((item) => item.items)
+            .join(", "),
+        );
+      }
+    } else {
+      orderedText.push(`${skill.label}: ${skill.items}`);
+    }
     priorHeading = skill.heading;
   }
   orderedText.push("Experience");
