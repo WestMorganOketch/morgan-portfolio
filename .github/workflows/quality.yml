@@ -64,3 +64,6 @@ jobs:
       - name: Verify résumé page and PDF output
         working-directory: client
         run: npm run verify:resume
+      - name: Verify contact, résumé, and anthem functionality contracts
+        working-directory: client
+        run: node scripts/verify-portfolio-functionality.mjs

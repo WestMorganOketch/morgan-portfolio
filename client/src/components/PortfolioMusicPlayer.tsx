@@ -109,13 +109,29 @@ export default function PortfolioMusicPlayer() {
     setMuted(true);
   };
 
-  const retry = () => {
+  const retry = async () => {
     const audio = audioRef.current;
     if (!audio) return;
+
+    // Reset the media element and start playback directly. Calling the
+    // toggle handler immediately after load() can race with its stale state
+    // and accidentally pause instead of retrying.
     setFailed(false);
     setMessage("");
+    setLoading(true);
+    audio.preload = "auto";
     audio.load();
-    void togglePlayback();
+
+    try {
+      await audio.play();
+    } catch (error: unknown) {
+      setPlaying(false);
+      if (error instanceof Error && error.name === "AbortError") return;
+      setFailed(true);
+      setMessage("The soundtrack could not be loaded. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
