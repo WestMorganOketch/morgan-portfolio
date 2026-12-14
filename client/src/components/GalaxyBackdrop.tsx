@@ -559,5 +559,9 @@ export default function GalaxyBackdrop({
     };
   }, [count, radius, branches, spin, randomness, insideColor, outsideColor, shootingStars, deviceProfileRevision]);
 
-  return <div ref={mountRef} className="home-galaxy-backdrop" aria-hidden="true" />;
+  return (
+    <div ref={mountRef} className="home-galaxy-backdrop" aria-hidden="true">
+      <div className="home-galaxy-readability-veil" />
+    </div>
+  );
 }
