@@ -454,7 +454,7 @@ export async function GET(): Promise<Response> {
         // The labels preserve ATS keywords without repeating six sentence-length soft-skill explanations.
         const competencies = resume.skills
           .filter((item) => item.heading === "Core Competencies")
-          .map((item) => item.label)
+          .map((item) => item.items)
           .join(", ");
         drawParagraph(competencies, regular, BODY_SIZE, BODY_LEADING, palette.ink, 0, 3);
         continue;
