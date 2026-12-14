@@ -102,6 +102,9 @@ async function fetchPageAndPdf() {
   assert.ok(visibleHtml.includes('aria-label="Download résumé as PDF"'), "Missing accessible PDF download link.");
   assert.ok(visibleHtml.includes('aria-label="Print résumé"'), "Missing accessible print control.");
   assert.ok(visibleHtml.includes('download="Morgan-West-Oketch-Resume.pdf"'), "Download link must provide the expected filename.");
+  assert.ok(visibleHtml.includes('href="https://morgan-portfolio-delta.vercel.app"')
+    && visibleHtml.includes(">Portfolio</a>"),
+    "The résumé header must expose the live portfolio as a clickable link.");
   const actionStart = visibleHtml.indexOf('aria-label="Résumé actions"');
   const toolbarOrder = [
     visibleHtml.indexOf(">Back<", actionStart),
@@ -135,6 +138,12 @@ async function fetchPageAndPdf() {
   assert.equal(pdfMetadata.info.Author, resume.name);
   assert.equal(pdfMetadata.info.Subject, "Résumé");
   assert.equal(pdfMetadata.info.Language, "en");
+
+  const portfolioLink = pdfDocument.getPage(1);
+  const linkAnnotations = await portfolioLink.getAnnotations();
+  assert.ok(linkAnnotations.some((annotation) =>
+    annotation.url === "https://morgan-portfolio-delta.vercel.app"
+  ), "Generated PDF must contain a clickable annotation for the live portfolio URL.");
 
   const extractedPages = [];
   for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
