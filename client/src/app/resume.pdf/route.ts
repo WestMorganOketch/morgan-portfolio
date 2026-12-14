@@ -13,12 +13,12 @@ import { normalizeResumePdfText } from "@/lib/resumePdfText";
 export const dynamic = "force-static";
 export const runtime = "nodejs";
 
-const PAGE_MARGIN = 45;
-const BOTTOM_LIMIT = 44;
-const BODY_SIZE = 9.5;
-const BODY_LEADING = 12.2;
-const SECTION_SIZE = 11.2;
-const SECTION_LEADING = 23;
+const PAGE_MARGIN = 46;
+const BOTTOM_LIMIT = 43;
+const BODY_SIZE = 10;
+const BODY_LEADING = 12.8;
+const SECTION_SIZE = 11.4;
+const SECTION_LEADING = 23.5;
 
 const palette = {
   ink: rgb(0.09, 0.125, 0.10),
@@ -186,7 +186,7 @@ export async function GET(): Promise<Response> {
     page.drawText(normalizeResumePdfText(title), {
       x: PAGE_MARGIN,
       y: y - 9.5,
-      size: 9.4,
+      size: 9.8,
       font: bold,
       color: palette.forest,
     });
@@ -278,8 +278,8 @@ export async function GET(): Promise<Response> {
   }
 
   function drawClickableContactLinks() {
-    const size = 8.4;
-    const leading = 11.4;
+    const size = 8.8;
+    const leading = 12;
     const links = resume.links.map((link) => ({
       ...link,
       displayUrl: link.href.replace(/^https?:\/\//, "").replace(/\/$/, ""),
@@ -345,8 +345,8 @@ export async function GET(): Promise<Response> {
   }
 
   function drawClickableProjectUrl(href: string) {
-    const size = 8.4;
-    const leading = 11.2;
+    const size = 8.8;
+    const leading = 12;
     const displayUrl = href.replace(/^https?:\/\//, "").replace(/\/$/, "");
     const prefix = "Project link: ";
     const prefixWidth = regular.widthOfTextAtSize(prefix, size);
@@ -472,7 +472,7 @@ export async function GET(): Promise<Response> {
   );
   for (const project of resume.projects) {
     ensureSpace(BODY_LEADING * 2);
-    drawParagraph(project.title + " — " + project.subtitle, bold, 9.7, 12, palette.forestDeep);
+    drawParagraph(project.title + " — " + project.subtitle, bold, 10, 12.8, palette.forestDeep);
     if (project.href) drawClickableProjectUrl(project.href);
     drawParagraph(project.body, regular, BODY_SIZE, BODY_LEADING, palette.ink, 0, 4);
   }
