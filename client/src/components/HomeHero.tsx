@@ -112,8 +112,8 @@ function TerminalFace({
     <>
       <div className="visual-window-header">
         <div className="window-dots" aria-hidden="true"><i /><i /><i /></div>
-        <span>LIVE CLI SIMULATION</span>
-        <span className="live-label"><span className="status-indicator" /> ACTIVE</span>
+        <span>INTERACTIVE CLI DEMO</span>
+        <span className="live-label"><span className="status-indicator" /> SIMULATED</span>
       </div>
       <div className="visual-window-body live-terminal-body">
         <LiveTerminalSession
@@ -443,7 +443,7 @@ function FocusVisualizer() {
     <div
       className={"hero-visual scene-" + activeScene + (preference === "paused" ? " motion-paused" : "")}
       role="group"
-      aria-label="Live terminal simulation of cybersecurity services, web development, and technical skills. Commands and output are illustrative only and are never executed."
+      aria-label="Interactive terminal demonstration of cybersecurity services, web development, and technical skills. All commands and output are illustrative and are never executed."
       aria-live="off"
       onPointerLeave={handlePointerLeave}
     >
@@ -553,6 +553,56 @@ function FocusVisualizer() {
   );
 }
 
+function FeaturedProjects() {
+  const projects = profile.projects.slice(0, 3);
+
+  return (
+    <section className="home-projects-section" id="featured-projects" aria-labelledby="featured-projects-title">
+      <div className="page-container">
+        <header className="home-projects-heading">
+          <div>
+            <p className="eyebrow">SELECTED WORK · BUILT WITH INTENT</p>
+            <h2 id="featured-projects-title">Practical work.<br /><em>Real-world context.</em></h2>
+            <p className="home-projects-lede">A concise look at security and application projects. Each item is described from the work supplied for this portfolio—not an invented demo or live security scan.</p>
+          </div>
+          <Link className="home-projects-all" href="/projects">Browse all projects <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </header>
+        <div className="home-projects-grid">
+          {projects.map((project, index) => {
+            const securityFocused = project.tags.some((tag) => /security|vpn|network/i.test(tag));
+            const ProjectIcon = securityFocused ? Shield : Code2;
+            return (
+              <article className="home-project-card" key={project.id ?? project.title}>
+                <div className={"home-project-art" + (securityFocused ? " is-security" : " is-development")}>
+                  <span className="home-project-art-index">{String(index + 1).padStart(2, "0")} / FEATURED</span>
+                  <span className="home-project-art-period">{project.period}</span>
+                  <span className="home-project-art-icon" aria-hidden="true"><ProjectIcon size={29} strokeWidth={1.5} /></span>
+                  <span className="home-project-art-kind">{securityFocused ? "NETWORK & SECURITY" : "APPLICATION DEVELOPMENT"}</span>
+                </div>
+                <div className="home-project-content">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul className="home-project-tags" aria-label={project.title + " technologies and focus"}>
+                    {project.tags.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  <div className="home-project-footer">
+                    <span>PROJECT SUMMARY</span>
+                    {project.url?.startsWith("https://") ? (
+                      <a href={project.url} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
+                    ) : (
+                      <Link href="/projects">Project details <ArrowRight size={13} aria-hidden="true" /></Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AnimatedRole() {
   return (
     <span className="animated-role">
@@ -584,12 +634,12 @@ export default function HomeHero() {
           <h1 id="home-title">Morgan West<br /><span>Oketch.</span></h1>
           <p className="hero-role-label">CYBERSECURITY <span>·</span> IT SUPPORT <span>·</span> DATA</p>
           <div className="role-line">I work as a <AnimatedRole /></div>
-          <p className="hero-summary">{profile.summary}</p>
+          <p className="hero-summary">I build practical web applications, strengthen systems security, and support reliable IT infrastructure—using AI-assisted development with careful review and testing.</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/resume">
-              View résumé &amp; documents <ArrowDown size={15} aria-hidden="true" />
+            <Link className="button button-primary" href="#featured-projects">
+              View featured projects <ArrowRight size={15} aria-hidden="true" />
             </Link>
-            <Link className="button button-quiet" href="/projects">Explore projects <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className="button button-quiet" href="/resume">Read résumé <ArrowDown size={15} aria-hidden="true" /></Link>
             <Link className="button button-quiet" href="/contact">Get in touch <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
           <nav className="hero-quicklinks" aria-label="Explore homepage sections">
@@ -607,6 +657,7 @@ export default function HomeHero() {
         <a className="hero-scroll-hint" href="#services"><span className="scroll-line" /> DISCOVER THE WORK <ArrowDown size={13} aria-hidden="true" /></a>
       </section>
       <ServicesSkillsMarquee />
+      <FeaturedProjects />
       <BadgesSection />
       <section className="snapshot-section" id="snapshot" aria-labelledby="snapshot-title">
         <div className="page-container">
@@ -616,9 +667,9 @@ export default function HomeHero() {
           </div>
           <div className="snapshot-grid">
             <article><span>01 / EXPERIENCE</span><strong>50+</strong><p>users supported in a volunteer IT lab</p></article>
-            <article><span>02 / PROJECTS</span><strong>2</strong><p>hands-on security and development projects</p></article>
-            <article><span>03 / TRAINING</span><strong>5</strong><p>completed professional learning programs</p></article>
-            <article><span>04 / EDUCATION</span><strong>2026</strong><p>expected BSc graduation year</p></article>
+            <article><span>02 / PROJECTS</span><strong>{profile.projects.length}</strong><p>featured security and development projects</p></article>
+            <article><span>03 / TRAINING</span><strong>{profile.certifications.filter((item) => item.status === "COMPLETED").length}</strong><p>completed professional learning programs</p></article>
+            <article><span>04 / EDUCATION</span><strong>2026</strong><p>BSc Mathematics &amp; Computer Science</p></article>
           </div>
         </div>
       </section>
