@@ -150,7 +150,7 @@
 }
 
 html[data-theme="light"] .public-site > .home-galaxy-backdrop {
-  opacity: 0.56;
+  opacity: 1;
 }
 
 html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
@@ -163,7 +163,7 @@ html[data-theme="dark"] .public-site > .home-galaxy-backdrop {
   }
 
   html[data-theme="light"] .public-site > .home-galaxy-backdrop {
-    opacity: 0.46;
+    opacity: 1;
   }
 
   .public-site > .home-galaxy-backdrop.galaxy-loading::before,
@@ -259,5 +259,91 @@ html[data-theme="light"] .public-site > .home-galaxy-backdrop[data-galaxy-status
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/*
+ * Light appearance: keep the galaxy as atmospheric texture, not a competing
+ * image layer. The veil sits above the star and meteor canvases but remains
+ * inside the fixed background stacking context, so it never washes out text.
+ */
+.public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: transparent;
+  transition: opacity 240ms ease-out;
+}
+
+html[data-theme="light"] .public-site > .home-galaxy-backdrop {
+  opacity: 1;
+}
+
+html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
+  opacity: 0.52;
+  filter: saturate(0.54) brightness(0.88) contrast(0.9);
+}
+
+html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-meteors {
+  opacity: 0.48;
+  filter: saturate(0.5) brightness(0.82);
+}
+
+html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+  opacity: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(247, 246, 240, 0.84) 0%,
+      rgba(247, 246, 240, 0.77) 22%,
+      rgba(247, 246, 240, 0.69) 45%,
+      rgba(247, 246, 240, 0.59) 70%,
+      rgba(247, 246, 240, 0.64) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(247, 246, 240, 0.2) 0%,
+      rgba(247, 246, 240, 0.02) 36%,
+      rgba(247, 246, 240, 0.3) 100%
+    );
+}
+
+html[data-theme="dark"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-webgl-canvas {
+    opacity: 0.44;
+  }
+
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-meteors {
+    opacity: 0.42;
+  }
+
+  html[data-theme="light"] .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247, 246, 240, 0.76) 0%,
+        rgba(247, 246, 240, 0.68) 34%,
+        rgba(247, 246, 240, 0.72) 72%,
+        rgba(247, 246, 240, 0.8) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(247, 246, 240, 0.16),
+        rgba(247, 246, 240, 0.02) 52%,
+        rgba(247, 246, 240, 0.16)
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site > .home-galaxy-backdrop .home-galaxy-readability-veil {
+    transition: none;
   }
 }
