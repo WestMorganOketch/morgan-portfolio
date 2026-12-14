@@ -12,6 +12,14 @@ assert.match(css, /\.public-site\s*\{[^}]*isolation:\s*isolate/s);
 assert.match(css, /\.public-site\s*>\s*\.home-galaxy-backdrop\s*\{[^}]*position:\s*fixed/s);
 assert.match(css, /\.home-galaxy-webgl-canvas/);
 assert.match(css, /\.home-galaxy-meteors/);
+assert.match(css, /\.home-galaxy-readability-veil/,
+  "Galaxy must include a dedicated layer to protect foreground readability.");
+assert.match(css, /html\[data-theme="light"\].*home-galaxy-readability-veil/s,
+  "Light appearance must use a dedicated galaxy readability treatment.");
+assert.match(css, /background:\s*[\s\S]*linear-gradient/s,
+  "A structured veil should soften the animated background without covering content.");
+assert.match(css, /\.home-galaxy-webgl-canvas\s*\{[^}]*filter:\s*saturate\(/s,
+  "Galaxy particles should be adapted for light appearance.");
 assert.match(css, /data-galaxy-status="webgl-unavailable"/);
 assert.match(css, /data-galaxy-status="webgl-lost"/);
 assert.match(css, /html\[data-theme="light"\].*home-galaxy-backdrop/s);
