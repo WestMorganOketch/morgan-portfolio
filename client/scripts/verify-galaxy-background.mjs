@@ -7,6 +7,7 @@ const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const css = readFileSync(join(root, "src/app/galaxy-background.css"), "utf8");
 const shell = readFileSync(join(root, "src/components/SiteShell.tsx"), "utf8");
 const galaxy = readFileSync(join(root, "src/components/GalaxyBackdrop.tsx"), "utf8");
+const readability = readFileSync(join(root, "src/app/readability.css"), "utf8");
 
 assert.match(css, /\.public-site\s*\{[^}]*isolation:\s*isolate/s);
 assert.match(css, /\.public-site\s*>\s*\.home-galaxy-backdrop\s*\{[^}]*position:\s*fixed/s);
@@ -16,6 +17,10 @@ assert.match(css, /\.home-galaxy-readability-veil/,
   "Galaxy must include a dedicated layer to protect foreground readability.");
 assert.match(css, /html\[data-theme="light"\].*home-galaxy-readability-veil/s,
   "Light appearance must use a dedicated galaxy readability treatment.");
+assert.match(readability, /html\[data-theme="light"\][\s\S]*?hero-copy::before[\s\S]*?rgba\(249, 249, 243, \.93\) 100%/,
+  "Light-theme hero backing must stay opaque enough at its far edge; do not fade behind text.");
+assert.doesNotMatch(readability, /rgba\(249, 249, 243, \.46\)/,
+  "A very transparent hero backing can let galaxy detail compete with small text.");
 assert.match(css, /background:\s*[\s\S]*linear-gradient/s,
   "A structured veil should soften the animated background without covering content.");
 assert.match(css, /html\[data-theme="light"\]\s+\.public-site\s*>\s*\.home-galaxy-backdrop\s+\.home-galaxy-webgl-canvas\s*\{[^}]*filter:\s*saturate\(/s,
