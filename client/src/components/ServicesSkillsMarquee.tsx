@@ -93,7 +93,7 @@ export default function ServicesSkillsMarquee() {
           </button>
         </div>
       </div>
-      <div className="capability-marquee-window" role="region" aria-label="Services and technical skills">
+      <div id="skills" className={"capability-marquee-window" + (motionPaused ? " is-paused" : "")} role="region" aria-label="Services and technical skills" tabIndex={motionPaused ? 0 : undefined}>
         <div id="capability-marquee-track" className={"capability-marquee-track" + (motionPaused ? " is-paused" : "")}>
           <CapabilityItems />
           <CapabilityItems duplicate />
