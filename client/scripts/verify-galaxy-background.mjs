@@ -36,8 +36,10 @@ assert.match(galaxy, /requestAnimationFrame/);
 assert.match(galaxy, /renderer\.dispose\(\)/);
 
 const lightTheme = readFileSync(join(root, "src/app/globals.css"), "utf8");
+const lightThemeBlock = lightTheme.match(/html\[data-theme="light"\]\s*\{([^}]+)\}/);
+assert.ok(lightThemeBlock, "Missing explicit light-theme token block.");
 function cssHex(variable) {
-  const match = lightTheme.match(new RegExp(variable + ":\\s*(#[0-9a-fA-F]{6})"));
+  const match = lightThemeBlock[1].match(new RegExp(variable + ":\\s*(#[0-9a-fA-F]{6})"));
   assert.ok(match, "Missing light-theme token: " + variable);
   return match[1];
 }
