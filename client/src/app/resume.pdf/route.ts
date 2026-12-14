@@ -2,6 +2,7 @@ import {
   PDFDocument,
   PageSizes,
   StandardFonts,
+  PDFName,
   PDFString,
   rgb,
   type PDFFont,
@@ -266,15 +267,24 @@ export async function GET(): Promise<Response> {
     const annotation = document.context.register(document.context.obj({
       Type: "Annot",
       Subtype: "Link",
+      P: targetPage.ref,
       Rect: [x, baseline - 2, x + textWidth, baseline + size + 2],
       Border: [0, 0, 0],
+      F: 4,
       A: {
         Type: "Action",
         S: "URI",
         URI: PDFString.of(href),
       },
     }));
-    targetPage.node.addAnnot(annotation);
+
+    // Explicitly update /Annots. This is reliably recognised by PDF.js and
+    // keeps any earlier link annotations on the same page intact.
+    const currentAnnotations = targetPage.node.Annots();
+    const existingReferences = currentAnnotations
+      ? Array.from({ length: currentAnnotations.size() }, (_, index) => currentAnnotations.get(index))
+      : [];
+    targetPage.node.set(PDFName.of("Annots"), document.context.obj([...existingReferences, annotation]));
   }
 
   function drawClickableContactLinks() {
