@@ -27,6 +27,7 @@ export const resume = {
   location: profile.location,
   email: profile.email,
   links: [
+    { label: "Portfolio", href: "https://morgan-portfolio-delta.vercel.app" },
     { label: "LinkedIn", href: profile.linkedin },
     { label: "GitHub", href: profile.github },
   ],
