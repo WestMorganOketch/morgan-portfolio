@@ -31,12 +31,15 @@ html[data-theme="light"] {
   pointer-events: none;
 }
 html[data-theme="light"] .public-site > main .home-hero .hero-copy::before {
+  /* Keep the headline area calm from left to right; do not fade to transparency
+     beneath the summary or social links where the galaxy can muddy small text. */
   background: linear-gradient(
     100deg,
-    rgba(249, 249, 243, .95) 0%,
-    rgba(249, 249, 243, .89) 76%,
-    rgba(249, 249, 243, .46) 100%
+    rgba(249, 249, 243, .97) 0%,
+    rgba(249, 249, 243, .95) 76%,
+    rgba(249, 249, 243, .93) 100%
   );
+  border-color: rgba(32, 54, 37, 0.12);
 }
 
 /* Text-led panels stay translucent, but backgrounds can no longer compete with text. */
