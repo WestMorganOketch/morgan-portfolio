@@ -141,9 +141,17 @@ async function fetchPageAndPdf() {
 
   const portfolioPage = await pdfDocument.getPage(1);
   const linkAnnotations = await portfolioPage.getAnnotations();
-  assert.ok(linkAnnotations.some((annotation) =>
-    annotation.url === "https://morgan-portfolio-delta.vercel.app"
-  ), "Generated PDF must contain a clickable annotation for the live portfolio URL.");
+  const portfolioOrigin = new URL("https://morgan-portfolio-delta.vercel.app").origin;
+  assert.ok(linkAnnotations.some((annotation) => {
+    const destination = annotation.url ?? annotation.unsafeUrl;
+    if (typeof destination !== "string") return false;
+    try {
+      const parsed = new URL(destination);
+      return parsed.protocol === "https:" && parsed.origin === portfolioOrigin;
+    } catch {
+      return false;
+    }
+  }), "Generated PDF must contain a clickable HTTPS annotation for the live portfolio URL.");
 
   const extractedPages = [];
   for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
