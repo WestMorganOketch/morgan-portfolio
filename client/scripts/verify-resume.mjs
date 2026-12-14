@@ -102,6 +102,9 @@ async function fetchPageAndPdf() {
   assert.ok(visibleHtml.includes('aria-label="Download résumé as PDF"'), "Missing accessible PDF download link.");
   assert.ok(visibleHtml.includes('aria-label="Print résumé"'), "Missing accessible print control.");
   assert.ok(visibleHtml.includes('download="Morgan-West-Oketch-Resume.pdf"'), "Download link must provide the expected filename.");
+  assert.ok(visibleHtml.includes('href="https://morgan-portfolio-delta.vercel.app"')
+    && visibleHtml.includes(">Portfolio</a>"),
+    "The résumé header must expose the live portfolio as a clickable link.");
   const actionStart = visibleHtml.indexOf('aria-label="Résumé actions"');
   const toolbarOrder = [
     visibleHtml.indexOf(">Back<", actionStart),
@@ -136,6 +139,20 @@ async function fetchPageAndPdf() {
   assert.equal(pdfMetadata.info.Subject, "Résumé");
   assert.equal(pdfMetadata.info.Language, "en");
 
+  const portfolioPage = await pdfDocument.getPage(1);
+  const linkAnnotations = await portfolioPage.getAnnotations();
+  const portfolioOrigin = new URL("https://morgan-portfolio-delta.vercel.app").origin;
+  assert.ok(linkAnnotations.some((annotation) => {
+    const destination = annotation.url ?? annotation.unsafeUrl;
+    if (typeof destination !== "string") return false;
+    try {
+      const parsed = new URL(destination);
+      return parsed.protocol === "https:" && parsed.origin === portfolioOrigin;
+    } catch {
+      return false;
+    }
+  }), "Generated PDF must contain a clickable HTTPS annotation for the live portfolio URL.");
+
   const extractedPages = [];
   for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
     const pdfPage = await pdfDocument.getPage(pageNumber);
@@ -153,7 +170,20 @@ async function fetchPageAndPdf() {
   let priorHeading;
   for (const skill of resume.skills) {
     if (skill.heading !== priorHeading) orderedText.push(skill.heading);
-    orderedText.push(`${skill.label}: ${skill.items}`);
+
+    if (skill.heading === "Core Competencies") {
+      // The PDF renders this one-line group as a concise comma-separated list.
+      if (skill.heading !== priorHeading) {
+        orderedText.push(
+          resume.skills
+            .filter((item) => item.heading === "Core Competencies")
+            .map((item) => item.items)
+            .join(", "),
+        );
+      }
+    } else {
+      orderedText.push(`${skill.label}: ${skill.items}`);
+    }
     priorHeading = skill.heading;
   }
   orderedText.push("Experience");
